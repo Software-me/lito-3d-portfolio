@@ -22,9 +22,11 @@ const PROJECTS = [
     preview: "projects/blazor-app.jpg",
   },
   {
-    title: "C++ Game Engine",
-    stack: "C++ C# Git Microsoft",
-    preview: "projects/game-engine.jpg",
+    title: "Autonomous Self Driving Car (Driver View)",
+    stack: "JavaScript HTML5 CSS3 WebGL",
+    preview: "projects/autonomous-self-driving-car-driver-view.png",
+    codeInfo:
+      "Code files used: index.html, style.css, script.js, car.js, sensor.js, controls.js, road.js.",
   },
   {
     title: "WordPress Custom Theme",
@@ -98,6 +100,11 @@ export function WorkBento({ base }) {
                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed tracking-wide text-orange-300/85 sm:text-[0.9375rem]">
                   {project.stack}
                 </p>
+                {project.codeInfo ? (
+                  <p className="mt-2 max-w-2xl text-xs leading-relaxed text-indigo-200/70 sm:text-sm">
+                    {project.codeInfo}
+                  </p>
+                ) : null}
               </div>
               <a
                 href={`${base}contact.html`}
