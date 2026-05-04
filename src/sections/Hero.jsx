@@ -1,6 +1,7 @@
 import { Center, Html, useGLTF, useProgress } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useRef, useState } from "react";
+import LitoBrandWithHint, { NAV_ORANGE_LINK } from "../components/LitoBrandWithHint";
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/tenhun_falling_spaceman_fanart.glb`;
 
@@ -42,7 +43,8 @@ function FallingAstronaut({ children, orbitRef }) {
   /** One-time fall: high → rest height above bottom crop (higher yEnd = stops sooner on screen) */
   const fallDuration = 5.2;
   const yStart = 3.35;
-  const yEnd = 0.42;
+  /** ~two steps lower on screen than prior 0.42 (higher yEnd = stops higher) */
+  const yEnd = 0.22;
   /** Gentle bob after the fall so he hovers in frame instead of feeling glued */
   const floatAmp = 0.11;
   const floatPeriodSec = 5;
@@ -160,8 +162,8 @@ export default function Hero({ base, navItems }) {
     const dy = e.clientY - lastPointerRef.current.y;
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
     const orb = orbitRef.current;
-    /* Horizontal → spin around (yaw), full rotations allowed */
-    orb.azimuth -= dx * ORBIT_SENS;
+    /* Horizontal → yaw follows pointer (drag right = rotate view to the right) */
+    orb.azimuth += dx * ORBIT_SENS;
     /* Vertical → tilt (pitch), clamped */
     orb.polar -= dy * ORBIT_SENS;
     orb.polar = Math.max(-POLAR_LIMIT, Math.min(POLAR_LIMIT, orb.polar));
@@ -199,21 +201,34 @@ export default function Hero({ base, navItems }) {
     };
   }, []);
 
-  const heroBackdrop = {
-    /* Overlay lightened ~two steps so mountains read brighter through the gradient */
-    backgroundImage: `linear-gradient(rgba(8, 4, 18, 0.14), rgba(6, 3, 14, 0.24)), url("${base}backgrounds/projects-bg.png")`,
+  /** Photo layer — two additional brightness steps vs prior home polish. */
+  const heroBgImage = {
+    backgroundImage: `url("${base}backgrounds/projects-bg.png")`,
     backgroundSize: "cover",
-    /* Anchor to bottom so more ridgeline / mountain shows under the astronaut (cover crops less from below) */
     backgroundPosition: "center bottom",
     backgroundRepeat: "no-repeat",
+    filter: "brightness(1.34)",
+  };
+  /** Lighter veil so the scene reads brighter without blowing out contrast */
+  const heroBgOverlay = {
+    background: `linear-gradient(rgba(12, 10, 28, 0.04), rgba(8, 6, 20, 0.11))`,
   };
 
   return (
     <section
       className={`relative isolate box-border w-full max-w-[100vw] overflow-x-clip overflow-y-hidden ${HERO_MIN_H}`}
-      style={heroBackdrop}
       aria-label="Introduction"
     >
+      <div
+        className={`pointer-events-none absolute inset-0 -z-20 ${HERO_MIN_H}`}
+        style={heroBgImage}
+        aria-hidden
+      />
+      <div
+        className={`pointer-events-none absolute inset-0 -z-[19] ${HERO_MIN_H}`}
+        style={heroBgOverlay}
+        aria-hidden
+      />
       {/* Hit area: drag to orbit / swivel the figure (below nav) */}
       <div
         className={`absolute inset-x-0 bottom-0 top-16 z-[5] cursor-grab touch-none active:cursor-grabbing sm:top-20 md:top-24 ${HERO_MIN_H}`}
@@ -260,7 +275,7 @@ export default function Hero({ base, navItems }) {
 
       {/* Left vignette for legibility — does not create a second “panel”; fades into planet */}
       <div
-        className={`pointer-events-none absolute inset-0 z-[1] ${HERO_MIN_H} bg-gradient-to-r from-[#030412]/92 via-[#030412]/45 to-transparent sm:via-[#030412]/35`}
+        className={`pointer-events-none absolute inset-0 z-[1] ${HERO_MIN_H} bg-gradient-to-r from-[#12182f]/88 via-[#12182f]/38 to-transparent sm:via-[#12182f]/28`}
         aria-hidden
       />
 
@@ -269,16 +284,14 @@ export default function Hero({ base, navItems }) {
         className={`pointer-events-none relative z-10 flex ${HERO_MIN_H} flex-col px-4 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pb-14 md:px-8 md:pb-16 md:pt-8 lg:px-12`}
       >
         <nav className="pointer-events-auto relative z-20 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-white/15 pb-4 sm:gap-x-6 sm:gap-y-3 sm:pb-5">
-          <a
-            href={`${base}index.html`}
-            className="shrink-0 text-base font-bold tracking-tight text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)] sm:text-lg"
-          >
-            Lito
-          </a>
-          <ul className="flex max-w-[72%] flex-wrap items-center justify-end gap-x-2.5 gap-y-1 text-[0.7rem] font-semibold leading-tight text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] min-[400px]:max-w-none sm:gap-x-5 sm:text-sm md:gap-8">
+          <LitoBrandWithHint base={base} brandClassName="text-base sm:text-lg" />
+          <ul className="flex max-w-[72%] flex-wrap items-center justify-end gap-x-2.5 gap-y-1 text-[0.7rem] font-semibold leading-tight min-[400px]:max-w-none sm:gap-x-5 sm:text-sm md:gap-8">
             {navItems.map((item) => (
               <li key={item.label}>
-                <a href={item.href} className="transition hover:text-aqua">
+                <a
+                  href={item.href}
+                  className={`drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] ${NAV_ORANGE_LINK}`}
+                >
                   {item.label}
                 </a>
               </li>
