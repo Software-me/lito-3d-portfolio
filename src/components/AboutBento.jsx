@@ -110,7 +110,7 @@ function TimezoneCard() {
       <div className="min-w-0 flex-1">
         <h3 className="text-base font-semibold text-white">Time Zone</h3>
         <p className="mt-2 text-sm leading-relaxed text-indigo-100/75">
-          I&apos;m based on Earth—and open to remote work worldwide.
+          I&apos;m based on Earth, and open to remote work worldwide.
         </p>
       </div>
       <div className="relative mx-auto w-[min(100%,280px)] shrink-0 sm:mx-0 sm:w-[260px]">
