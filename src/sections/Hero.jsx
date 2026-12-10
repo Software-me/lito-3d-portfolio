@@ -319,17 +319,11 @@ export default function Hero({ base, navItems, page = "home" }) {
               Hi, I&apos;m Lito — Founder &amp; Principal Software Engineer at LILsoft Engineering
             </p>
             <p className="mb-2 text-base font-medium leading-snug text-white drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg md:text-xl">
-              Custom Web Apps &amp; Booking Systems Built to
+              Custom Web Apps &amp; Booking Systems Built to Scale
             </p>
             <h1 className="pointer-events-auto text-balance break-words font-bold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
-              <span className="hero-secure-swivel hero-focal-hover inline-block text-4xl leading-[0.95] sm:text-6xl lg:text-7xl">
-                <span className="hero-secure-gradient">Scale</span>
-              </span>
-              <span
-                className="mt-2 block text-2xl font-semibold text-white/35 sm:text-3xl md:text-4xl lg:text-5xl"
-                style={{ textShadow: "0 2px 24px rgba(0,0,0,0.35)" }}
-              >
-                Your Business
+              <span className="hero-secure-swivel hero-focal-hover mt-1 inline-block whitespace-nowrap text-3xl leading-[0.95] sm:text-5xl lg:text-6xl">
+                <span className="hero-secure-gradient">Your Business</span>
               </span>
               <span className="mt-4 block text-sm font-medium tracking-wide text-white/45 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)] sm:text-base">
                 Full-Stack Architecture • Custom Portals • AI Automations — Based in Anaheim, CA

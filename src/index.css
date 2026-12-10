@@ -162,7 +162,7 @@ body {
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20;
 }
 
-/* Hero focal display (“Scale”): gentle swivel + purple→mint gradient */
+/* Hero focal display (“Your Business”): gentle swivel + purple→mint gradient */
 .hero-secure-swivel {
   transform-origin: center 75%;
   animation: hero-secure-swivel 8s ease-in-out infinite;
