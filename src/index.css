@@ -162,23 +162,30 @@ body {
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20;
 }
 
-/* Hero headline “Secure”: gentle swivel + shifting gradient (theme accents) */
+/* Hero focal display (“Scale”): gentle swivel + purple→mint gradient */
 .hero-secure-swivel {
   transform-origin: center 75%;
   animation: hero-secure-swivel 8s ease-in-out infinite;
   max-width: 100%;
 }
 
+.hero-focal-hover {
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.hero-focal-hover:hover {
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.45))
+    drop-shadow(0 0 22px rgba(52, 211, 153, 0.35));
+}
+
 .hero-secure-gradient {
   display: inline-block;
   background-image: linear-gradient(
     110deg,
-    #eef0ff 0%,
-    var(--color-aqua) 18%,
-    var(--color-lavender) 38%,
-    var(--color-coral) 58%,
-    var(--color-mint) 78%,
-    #ffffff 100%
+    #a855f7 0%,
+    #8b5cf6 28%,
+    #34d399 68%,
+    #2dd4bf 100%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -212,8 +219,12 @@ body {
     animation: none;
   }
 
+  .hero-focal-hover:hover {
+    filter: none;
+  }
+
   .hero-secure-gradient {
-    color: #ffffff;
+    color: #a855f7;
     background: none;
     -webkit-background-clip: unset;
     background-clip: unset;
