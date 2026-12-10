@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
-const DEFAULT_EMAIL = "leclevia@my365.bellevue.edu";
+const DEFAULT_EMAIL = "loretoeclevia@gmail.com";
 
 export default function CopyEmailButton({
   base = import.meta.env.BASE_URL,

@@ -9,20 +9,22 @@ import { Globe } from "./globe";
 import { HiImLitoHover } from "./HiImLitoHover";
 
 const PRINCIPLES = [
-  "Design Principles",
-  "GRASP",
-  "SRP",
-  "SOLID",
-  "Design patterns",
+  "Custom Web Apps",
+  "Booking Engines",
+  "AI Automation",
+  "Stripe Payments",
+  "Cloud Hosting",
+  "API Integrations",
 ];
 
 function PrinciplesCard({ containerRef }) {
   const positions = [
-    { top: "8%", left: "4%", rotate: "-3deg" },
-    { top: "6%", right: "8%", rotate: "4deg" },
-    { top: "38%", left: "12%", rotate: "-2deg" },
-    { top: "36%", right: "18%", rotate: "3deg" },
-    { top: "62%", left: "22%", rotate: "-4deg" },
+    { top: "6%", left: "3%", rotate: "-3deg" },
+    { top: "5%", right: "6%", rotate: "4deg" },
+    { top: "32%", left: "10%", rotate: "-2deg" },
+    { top: "30%", right: "14%", rotate: "3deg" },
+    { top: "58%", left: "18%", rotate: "-4deg" },
+    { top: "56%", right: "8%", rotate: "2deg" },
   ];
 
   return (
@@ -90,10 +92,10 @@ function BioCard({ base }) {
         <HiImLitoHover />
       </h3>
       <p className="mt-3 text-pretty text-sm leading-relaxed text-indigo-100/80">
-        I am a Software Development graduate with a strong foundation in programming and modern web
-        technologies. Through formal study and hands-on projects in JavaScript, Python, and C++, I
-        focus on clean, maintainable code and solid engineering fundamentals, building interactive
-        experiences that feel as good as they perform.
+        I&apos;m Lito, Founder &amp; Principal Software Engineer at LILsoft Engineering. Backed by a
+        Bachelor&apos;s degree in Software Development, I architect and build secure, high-performance
+        web applications, custom booking portals, and AI-powered business tools that help companies
+        streamline operations and scale.
       </p>
     </motion.article>
   );
@@ -110,7 +112,8 @@ function TimezoneCard() {
       <div className="min-w-0 flex-1">
         <h3 className="text-base font-semibold text-white">Time Zone</h3>
         <p className="mt-2 text-sm leading-relaxed text-indigo-100/75">
-          I&apos;m based on Earth, and open to remote work worldwide.
+          Based in Anaheim, California (PST) — partnering with local Orange County businesses and
+          remote clients across the US.
         </p>
       </div>
       <div className="relative mx-auto w-[min(100%,280px)] shrink-0 sm:mx-0 sm:w-[260px]">

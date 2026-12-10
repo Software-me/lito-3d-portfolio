@@ -4,8 +4,20 @@ import { useCallback, useState } from "react";
 const POINTER_OFFSET = { x: 18, y: 18 };
 /** Preview box (used for viewport clamping) */
 const PREVIEW = { w: 280, h: 158 };
+/** Keep floating preview clear of right-side “Read More →” links */
+const RIGHT_SAFE_ZONE = 168;
 
 const PROJECTS = [
+  {
+    title: "Loreine's Bay Resort Lodge",
+    stack: "Node.js • Express • PostgreSQL • EJS",
+    description:
+      "Full-stack luxury resort reservation platform with real-time overlap availability checks, secure authentication, admin room inventory management, and interactive demo checkout",
+    preview: "projects/loreines-bay-resort.jpg",
+    href: "https://loreines-bay-resort-lodge.onrender.com",
+    external: true,
+    featured: true,
+  },
   {
     title: "E-commerce Platform",
     stack: "C# .Net Ef Core TailwindCSS",
@@ -45,7 +57,13 @@ function clampPreviewPosition(clientX, clientY) {
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
   let x = clientX + POINTER_OFFSET.x;
   let y = clientY + POINTER_OFFSET.y;
-  x = Math.min(x, vw - PREVIEW.w - 12);
+
+  // Prefer left-of-cursor when near the right edge so “Read More →” stays clickable/visible
+  if (clientX > vw * 0.52 || x + PREVIEW.w > vw - RIGHT_SAFE_ZONE) {
+    x = clientX - PREVIEW.w - POINTER_OFFSET.x;
+  }
+
+  x = Math.min(x, vw - PREVIEW.w - RIGHT_SAFE_ZONE);
   y = Math.min(y, vh - PREVIEW.h - 12);
   x = Math.max(12, x);
   y = Math.max(12, y);
@@ -85,42 +103,63 @@ export function WorkBento({ base }) {
       </h2>
 
       <ul className="divide-y divide-white/[0.08] border-t border-white/[0.08]">
-        {PROJECTS.map((project) => (
-          <li key={project.title}>
-            <div
-              className="flex cursor-default flex-col gap-6 py-9 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:py-11 lg:py-12"
-              onMouseEnter={onRowEnter(project.preview)}
-              onMouseMove={setFromEvent}
-              onMouseLeave={onRowLeave}
-            >
-              <div className="min-w-0 flex-1">
-                <h3 className="text-lg font-bold leading-snug text-white sm:text-xl md:text-2xl">
-                  {project.title}
-                </h3>
-                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed tracking-wide text-orange-300/85 sm:text-[0.9375rem]">
-                  {project.stack}
-                </p>
-                {project.codeInfo ? (
-                  <p className="mt-2 max-w-2xl text-xs leading-relaxed text-indigo-200/70 sm:text-sm">
-                    {project.codeInfo}
-                  </p>
-                ) : null}
-              </div>
-              <a
-                href={`${base}contact.html`}
-                className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-orange-300/95 sm:pt-1 sm:text-base"
+        {PROJECTS.map((project) => {
+          const moreHref = project.href
+            ? project.href
+            : `${base}contact.html`;
+          return (
+            <li key={project.title}>
+              <div
+                className={`flex cursor-default flex-col gap-6 py-9 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:py-11 lg:py-12 ${
+                  project.featured ? "bg-[#FF8C42]/[0.04]" : ""
+                }`}
+                onMouseEnter={onRowEnter(project.preview)}
+                onMouseMove={setFromEvent}
+                onMouseLeave={onRowLeave}
               >
-                Read More
-                <span
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden
+                <div className="min-w-0 flex-1 pr-2 sm:pr-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-lg font-bold leading-snug text-white sm:text-xl md:text-2xl">
+                      {project.title}
+                    </h3>
+                    {project.featured ? (
+                      <span className="rounded-full border border-[#FF8C42]/45 bg-[#FF8C42]/15 px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-[#FF8C42]">
+                        Featured
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-2.5 max-w-2xl text-sm leading-relaxed tracking-wide text-orange-300/85 sm:text-[0.9375rem]">
+                    {project.stack}
+                  </p>
+                  {project.description ? (
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-indigo-100/75">
+                      {project.description}
+                    </p>
+                  ) : null}
+                  {project.codeInfo ? (
+                    <p className="mt-2 max-w-2xl text-xs leading-relaxed text-indigo-200/70 sm:text-sm">
+                      {project.codeInfo}
+                    </p>
+                  ) : null}
+                </div>
+                <a
+                  href={moreHref}
+                  target={project.external ? "_blank" : undefined}
+                  rel={project.external ? "noreferrer" : undefined}
+                  className="group relative z-[210] inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-orange-300/95 sm:pt-1 sm:text-base"
                 >
-                  →
-                </span>
-              </a>
-            </div>
-          </li>
-        ))}
+                  {project.external ? "Live Demo" : "Read More"}
+                  <span
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden
+                  >
+                    →
+                  </span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       <AnimatePresence>

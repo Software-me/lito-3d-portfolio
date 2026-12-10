@@ -1,93 +1,130 @@
-#  Interactive 3D Developer Portfolio
+# LILsoft Engineering — Interactive 3D Portfolio
 
-This project is a modern, interactive 3D developer portfolio built with React, Vite, React Three Fiber, and Tailwind CSS. It showcases my projects, technical skills, and background through a visually engaging and performance-focused web application.
+**LILsoft Engineering** is an independent software engineering consultancy founded by **Lito Eclevia**, Principal Software Engineer, based in Anaheim, CA.
 
-The application combines real-time 3D rendering with a responsive single-page layout, allowing users to navigate smoothly between sections while experiencing an immersive interface.
-
----
-
-##  Live Demo
-[https://software-me.github.io/lito-3d-portfolio/](https://software-me.github.io/lito-3d-portfolio/)
+This multipage site is the public face of LILsoft Engineering: a dark cosmic theme with a falling 3D astronaut, Bento layouts, hover project previews, and a navy / coral-orange (`#FF8C42`) palette. It showcases live client-ready work—custom web apps, booking systems, and full-stack platforms built to help businesses scale.
 
 ---
 
-##  Project Purpose
+## Live Portfolio
 
-- Present my work in a clear and engaging way
-- Demonstrate modern front-end development practices
-- Explore real-time 3D rendering in web applications
-- Build a scalable foundation for continuous portfolio updates
+**GitHub Pages:** [https://software-me.github.io/lito-3d-portfolio/](https://software-me.github.io/lito-3d-portfolio/)
 
----
-
-##  Tech Stack
-
-- React (component-based architecture)
-- Vite (fast build tooling)
-- React Three Fiber (3D rendering with Three.js)
-- Tailwind CSS (responsive UI styling)
+| Page | URL |
+|------|-----|
+| Home | [index.html](https://software-me.github.io/lito-3d-portfolio/) |
+| About | [about.html](https://software-me.github.io/lito-3d-portfolio/about.html) |
+| Work | [work.html](https://software-me.github.io/lito-3d-portfolio/work.html) |
+| Contact | [contact.html](https://software-me.github.io/lito-3d-portfolio/contact.html) |
 
 ---
 
-##  Key Features
+## What LILsoft Engineering Builds
 
-- Real-time 3D hero section
-- Responsive single-page layout
-- Smooth navigation between sections
-- Modular component structure (About, Projects, Experience, Contact)
-- Optimized performance for interactive rendering
-
----
-
-##  Featured Projects
-
-### Project 1 - 3D Developer Portfolio
-This project is a modern, interactive 3D developer portfolio built using React, Vite, React Three Fiber, and Tailwind CSS. It features a responsive layout, modular components, and a real-time 3D hero section designed to create an engaging first impression while balancing performance and usability.
-
-### Project 2 - Self-Driving Car Simulation
-This project is an interactive simulation that models basic autonomous driving behavior using JavaScript. It explores environment perception, decision logic, and real-time responses, helping demonstrate core concepts behind intelligent system behavior.
-
-### Project 3 - Student Portfolio Platform
-This project is a data-driven web platform built with HTML, CSS, and JavaScript to showcase academic achievements, events, and media content. It uses structured data rendering to support easier updates and long-term maintainability without changing core page structure.
+- Custom web applications and business portals
+- Reservation / booking engines with real-time availability
+- Secure authentication, payments, and API integrations
+- AI-assisted automations and cloud-hosted deployments
 
 ---
 
-##  Architecture Overview
+## Featured Case Study: Loreine's Bay Resort Lodge
 
-The application follows a modular and scalable structure:
+Flagship full-stack project featured at the top of the Work page:
 
-- **Components:** Reusable UI sections for maintainability
-- **3D Scene Layer:** Managed through React Three Fiber for rendering and interaction
-- **Styling:** Utility-first design using Tailwind CSS
-- **Routing/Navigation:** Smooth scrolling and section-based navigation
+**Loreine's Bay Resort Lodge** — a luxury resort reservation platform with:
 
----
+- Real-time overlap-based availability checks
+- Secure authentication and session management
+- Admin room inventory management
+- Interactive demo checkout flow
 
-##  Performance Considerations
-
-- Controlled rendering to reduce unnecessary re-renders
-- Optimized 3D assets for web performance
-- Lightweight component structure for faster load times
-
----
-
-## Future Enhancements
-
-- Additional 3D interactions and animations
-- Expanded project showcase
-- Integration with external APIs or live data
-- Continuous UI/UX improvements
+| | |
+|---|---|
+| **Stack** | Node.js · Express · PostgreSQL · EJS |
+| **Live demo** | [https://loreines-bay-resort-lodge.onrender.com](https://loreines-bay-resort-lodge.onrender.com) |
+| **Source** | [Software-me/LoreineResortBayLodge](https://github.com/Software-me/LoreineResortBayLodge) |
 
 ---
 
-##  Why This Project Matters
+## Tech Stack (This Site)
 
-This project demonstrates my ability to build modern, interactive web applications that balance performance, usability, and visual design. It reflects my understanding of component-based architecture, real-time rendering, and scalable front-end development.
+- **React 19** + **Vite** — multipage HTML entries (`index`, `about`, `work`, `contact`)
+- **React Three Fiber** / **Drei** / **Three.js** — interactive falling astronaut hero
+- **Tailwind CSS v4** — responsive UI and cosmic theme
+- **Motion** — micro-interactions and hover previews
+- **GitHub Pages** — production output in `docs/` with `base: /lito-3d-portfolio/`
 
 ---
 
-##  Contact
+## Key Features
 
-**Loreto E. Eclevia**
- leclevia@my365.bellevue.edu
- https://www.linkedin.com/in/loreto-eclevia-3422872b
+- Drag-to-rotate 3D astronaut on the Home hero
+- Multipage navigation with active-state highlighting
+- About Bento grid (bio, capabilities, timezone globe, tech stack)
+- Work list with floating hover thumbnails and live demo links
+- Contact CTA with email and LinkedIn
+
+---
+
+## Setup & Build
+
+### Prerequisites
+
+- Node.js 18+ (recommended)
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Local development
+
+```bash
+npm run dev
+```
+
+Open the URL Vite prints (typically `http://localhost:5173/lito-3d-portfolio/`).
+
+### Production build (GitHub Pages)
+
+```bash
+npm run build
+```
+
+Vite writes the site to **`docs/`**, which GitHub Pages serves from the `main` branch. There is no separate `npm run deploy` script—pushing an updated `docs/` folder to `main` updates the live site.
+
+### Preview the production build locally
+
+```bash
+npm run preview
+```
+
+---
+
+## Repository Structure (high level)
+
+```
+├── index.html / about.html / work.html / contact.html   # Multipage entries
+├── public/                                              # Static assets & 3D model
+├── src/
+│   ├── App.jsx                                          # Page shell, nav, footer
+│   ├── components/                                      # Bento, brand, work list
+│   └── sections/                                        # Hero (3D scene)
+├── docs/                                                # Built site for GitHub Pages
+├── vite.config.js                                       # base + multipage inputs
+└── package.json
+```
+
+---
+
+## Contact
+
+**Lito Eclevia** · Founder & Principal Software Engineer, LILsoft Engineering  
+Anaheim, CA (PST)
+
+- Email: [loretoeclevia@gmail.com](mailto:loretoeclevia@gmail.com)
+- LinkedIn: [Connect with Lito on LinkedIn](https://www.linkedin.com/in/loreto-eclevia-3422872b)
+- Portfolio: [https://software-me.github.io/lito-3d-portfolio/](https://software-me.github.io/lito-3d-portfolio/)

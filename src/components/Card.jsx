@@ -12,7 +12,7 @@ const Card = ({ style, text, image, containerRef }) => {
     />
   ) : (
     <motion.div
-      className="absolute px-1 py-4 text-xl text-center rounded-full ring ring-gray-700 font-extralight bg-storm w-[12rem] cursor-grab"
+      className="absolute px-2 py-3 text-center text-sm font-extralight rounded-full ring ring-gray-700 bg-storm w-[11.5rem] cursor-grab sm:w-[12rem] sm:px-1 sm:py-4 sm:text-lg"
       style={style}
       whileHover={{ scale: 1.05 }}
       drag

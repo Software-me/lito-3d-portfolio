@@ -1,12 +1,17 @@
 import { Center, Html, useGLTF, useProgress } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useRef, useState } from "react";
-import LitoBrandWithHint, { NAV_ORANGE_LINK } from "../components/LitoBrandWithHint";
+import LitoBrandWithHint, {
+  isNavItemActive,
+  NAV_ACTIVE_LINK,
+  NAV_ORANGE_LINK,
+  START_PROJECT_CTA,
+} from "../components/LitoBrandWithHint";
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/tenhun_falling_spaceman_fanart.glb`;
 
-/** Horizontal placement of the astronaut (world X); lower = closer to headline / Secure block */
-const SCENE_SHIFT_X = 0.18;
+/** Horizontal placement of the astronaut (world X); higher = farther right of hero copy */
+const SCENE_SHIFT_X = 0.42;
 /** Vertical offset of the astronaut group (higher = closer to Secure line on screen) */
 const SCENE_GROUP_Y = 0.14;
 
@@ -142,7 +147,7 @@ const ORBIT_SENS = 0.0075;
 /** Pitch limit so drag doesn’t flip through the poles (adjust for more / less tilt) */
 const POLAR_LIMIT = Math.PI / 2 - 0.25;
 
-export default function Hero({ base, navItems }) {
+export default function Hero({ base, navItems, page = "home" }) {
   const [modelReady, setModelReady] = useState(false);
   const orbitRef = useRef({ azimuth: 0, polar: 0 });
   const draggingRef = useRef(false);
@@ -284,45 +289,59 @@ export default function Hero({ base, navItems }) {
         className={`pointer-events-none relative z-10 flex ${HERO_MIN_H} flex-col px-4 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pb-14 md:px-8 md:pb-16 md:pt-8 lg:px-12`}
       >
         <nav className="pointer-events-auto relative z-20 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-white/15 pb-4 sm:gap-x-6 sm:gap-y-3 sm:pb-5">
-          <LitoBrandWithHint base={base} brandClassName="text-base sm:text-lg" />
+          <LitoBrandWithHint base={base} brandClassName="text-base sm:text-lg" mode="hint" />
           <ul className="flex max-w-[72%] flex-wrap items-center justify-end gap-x-2.5 gap-y-1 text-[0.7rem] font-semibold leading-tight min-[400px]:max-w-none sm:gap-x-5 sm:text-sm md:gap-8">
-            {navItems.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className={`drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] ${NAV_ORANGE_LINK}`}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const active = isNavItemActive(page, item.label);
+              return (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className={`drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] ${
+                      active ? NAV_ACTIVE_LINK : NAV_ORANGE_LINK
+                    }`}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
+          <a href={`${base}contact.html`} className={`hidden sm:inline-flex ${START_PROJECT_CTA}`}>
+            Start a Project
+          </a>
         </nav>
 
         <div className="pointer-events-none grid min-h-0 flex-1 grid-cols-1 items-start gap-8 pt-8 sm:items-center sm:gap-10 sm:pt-10 lg:grid-cols-2 lg:gap-8 lg:pt-6">
-          <div className="max-w-full min-w-0 sm:max-w-xl">
-            <p className="mb-3 text-sm font-medium tracking-wide text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)] sm:text-base">
-              Hi I&apos;m Lito
-            </p>
-            <p className="mb-2 text-base font-medium leading-snug text-white drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg md:text-xl">
-              A Developer Dedicated to Crafting
+          <div className="max-w-full min-w-0 sm:max-w-xl lg:max-w-lg xl:max-w-xl">
+            <p className="mb-4 text-sm font-medium leading-snug tracking-wide text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)] sm:text-base md:text-lg">
+              Hi, I&apos;m Lito — Founder &amp; Principal Software Engineer at LILsoft Engineering
             </p>
             <h1 className="text-balance break-words font-bold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
-              <span className="hero-secure-swivel block text-4xl leading-[0.95] sm:text-6xl lg:text-7xl">
-                <span className="hero-secure-gradient">Secure</span>
+              <span className="block text-2xl leading-tight sm:text-3xl md:text-4xl lg:text-[2.65rem]">
+                Custom Web Apps &amp; Booking Systems Built to Scale Your Business
               </span>
-              <span
-                className="mt-2 block text-2xl font-semibold text-white/35 sm:text-3xl md:text-4xl lg:text-5xl"
-                style={{ textShadow: "0 2px 24px rgba(0,0,0,0.35)" }}
-              >
-                Web Solutions
-              </span>
-              <span className="mt-4 block text-sm font-medium tracking-wide text-white/45 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)] sm:text-base">
-                More upgrades coming soon.
+              <span className="mt-4 block text-sm font-medium tracking-wide text-white/55 drop-shadow-[0_1px_8px_rgba(0,0,0,0.4)] sm:text-base">
+                Full-Stack Architecture • Custom Portals • AI Automations — Based in Anaheim, CA
               </span>
             </h1>
+            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3 sm:mt-8">
+              <a
+                href={`${base}work.html`}
+                className="inline-flex items-center justify-center rounded-full bg-[#FF8C42] px-5 py-2.5 text-sm font-bold text-[#0b1020] shadow-[0_0_18px_rgba(255,140,66,0.4)] transition hover:bg-[#ff9a5a] hover:shadow-[0_0_26px_rgba(255,140,66,0.55)]"
+              >
+                Explore Live Demos
+              </a>
+              <a
+                href={`${base}contact.html`}
+                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/10"
+              >
+                Book a Discovery Call
+              </a>
+            </div>
           </div>
-          {/* Right column: empty; astronaut renders in canvas behind */}
+          {/* Right column: empty; astronaut renders in canvas behind — keeps copy clear of model */}
           <div className="hidden min-h-[200px] lg:block" aria-hidden />
         </div>
       </div>
