@@ -9,11 +9,16 @@ const RIGHT_SAFE_ZONE = 168;
 
 const PROJECTS = [
   {
-    title: "Loreine's Bay Resort Lodge",
+    title: "Luxury Resort Reservation Platform",
     stack: "Node.js • Express • PostgreSQL • EJS",
-    description:
-      "Full-stack luxury resort reservation platform with real-time overlap availability checks, secure authentication, admin room inventory management, and interactive demo checkout",
-    preview: "projects/loreines-bay-resort.jpg",
+    description: "Live full-stack hospitality reservation platform built for real bookings.",
+    features: [
+      "Real-Time Overlap Availability Engine",
+      "Secure User Authentication",
+      "Admin Inventory Dashboard",
+      "Interactive Demo Checkout",
+    ],
+    preview: "projects/luxury-resort-reservation.svg",
     href: "https://loreines-bay-resort-lodge.onrender.com",
     external: true,
     featured: true,
@@ -135,6 +140,18 @@ export function WorkBento({ base }) {
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-indigo-100/75">
                       {project.description}
                     </p>
+                  ) : null}
+                  {project.features ? (
+                    <ul className="mt-3 flex max-w-2xl flex-wrap gap-2">
+                      {project.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-indigo-100/85"
+                        >
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
                   ) : null}
                   {project.codeInfo ? (
                     <p className="mt-2 max-w-2xl text-xs leading-relaxed text-indigo-200/70 sm:text-sm">

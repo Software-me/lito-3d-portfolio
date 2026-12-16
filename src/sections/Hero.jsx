@@ -206,13 +206,15 @@ export default function Hero({ base, navItems, page = "home" }) {
     };
   }, []);
 
-  /** Photo layer — two additional brightness steps vs prior home polish. */
+  /**
+   * Custom cosmic hero art: dark navy on the left keeps copy legible; ringed coral planet on the right.
+   * Anchored right (vertical ~68%) so the planet stays in frame on wide, short hero crops.
+   */
   const heroBgImage = {
-    backgroundImage: `url("${base}backgrounds/projects-bg.png")`,
+    backgroundImage: `url("${base}backgrounds/hero-bg.png")`,
     backgroundSize: "cover",
-    backgroundPosition: "center bottom",
+    backgroundPosition: "right 68%",
     backgroundRepeat: "no-repeat",
-    filter: "brightness(1.34)",
   };
   /** Lighter veil so the scene reads brighter without blowing out contrast */
   const heroBgOverlay = {
@@ -316,7 +318,7 @@ export default function Hero({ base, navItems, page = "home" }) {
         <div className="pointer-events-none grid min-h-0 flex-1 grid-cols-1 items-start gap-8 pt-8 sm:items-center sm:gap-10 sm:pt-10 lg:grid-cols-2 lg:gap-8 lg:pt-6">
           <div className="max-w-full min-w-0 sm:max-w-xl">
             <p className="mb-3 text-sm font-medium leading-snug tracking-wide text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)] sm:text-base">
-              Hi, I&apos;m Lito — Founder &amp; Principal Software Engineer at LILsoft Engineering
+              Hi, I&apos;m Lito — Principal Software Engineer at LILsoft Engineering
             </p>
             <p className="mb-2 text-base font-medium leading-snug text-white drop-shadow-[0_1px_12px_rgba(0,0,0,0.5)] sm:text-lg md:text-xl">
               Custom Web Apps &amp; Booking Systems Built to Scale

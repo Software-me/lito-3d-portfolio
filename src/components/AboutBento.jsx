@@ -92,7 +92,7 @@ function BioCard({ base }) {
         <HiImLitoHover />
       </h3>
       <p className="mt-3 text-pretty text-sm leading-relaxed text-indigo-100/80">
-        I&apos;m Lito, Founder &amp; Principal Software Engineer at LILsoft Engineering. Backed by a
+        I&apos;m Lito, Principal Software Engineer at LILsoft Engineering. Backed by a
         Bachelor&apos;s degree in Software Development, I architect and build secure, high-performance
         web applications, custom booking portals, and AI-powered business tools that help companies
         streamline operations and scale.

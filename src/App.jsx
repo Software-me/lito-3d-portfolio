@@ -68,21 +68,32 @@ export default function App() {
   };
 
   const current = pageContent[page] ?? pageContent.home;
+  /** Custom cosmic art: About + Work share one background; Contact uses the landing-pad scene. */
+  const aboutWorkBg = `linear-gradient(rgba(5, 8, 20, 0.36), rgba(5, 8, 20, 0.46)), url("${base}backgrounds/about-work-bg.png")`;
   const pageBackgrounds = {
-    about: `linear-gradient(rgba(5, 8, 20, 0.7), rgba(5, 8, 20, 0.74)), url("${base}backgrounds/about-bg.jpg")`,
-    work: `linear-gradient(rgba(7, 8, 20, 0.72), rgba(7, 8, 20, 0.76)), url("${base}backgrounds/projects-bg.png")`,
-    projects: `linear-gradient(rgba(7, 8, 20, 0.72), rgba(7, 8, 20, 0.76)), url("${base}backgrounds/projects-bg.png")`,
-    /** Two steps brighter overlay than prior contact treatment so the photo reads clearer */
-    contact: `linear-gradient(rgba(14, 18, 38, 0.48), rgba(12, 14, 32, 0.54)), url("${base}backgrounds/contact-bg.png")`,
+    about: aboutWorkBg,
+    work: aboutWorkBg,
+    projects: aboutWorkBg,
+    /** No veil: the coral landing pad (bottom-right) must stay clearly visible */
+    contact: `url("${base}backgrounds/contact-landing-bg.png")`,
   };
-  /** Home: solid shell only — two steps brighter than prior #030412 for a lifted, clearer hero. */
+  const pageBackgroundPosition = {
+    about: "center bottom",
+    work: "center bottom",
+    projects: "center bottom",
+    /** Anchor bottom-right so the glowing landing pad is always in frame */
+    contact: "right bottom",
+  };
+  /** Home: solid shell only — the hero section paints its own hero-bg.png. */
   const shellStyle =
     page === "home"
       ? { backgroundColor: "#12182f" }
       : {
+          backgroundColor: "#0a0d1c",
           backgroundImage: pageBackgrounds[page] ?? pageBackgrounds.about,
           backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundPosition: pageBackgroundPosition[page] ?? "center bottom",
+          backgroundRepeat: "no-repeat",
           backgroundAttachment: "fixed",
         };
 
@@ -128,9 +139,14 @@ export default function App() {
         {current}
       </main>
 
-      <footer className="mt-auto border-t border-white/10 px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] text-center text-xs text-indigo-300/50">
-        © 2026 LILsoft Engineering · Founded by Lito Eclevia, Principal Software Engineer · Anaheim,
-        CA
+      <footer
+        className={`mt-auto border-t border-white/10 px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] text-center text-xs ${
+          page === "home"
+            ? "text-indigo-300/50"
+            : "bg-[#07070c]/60 text-indigo-200/80 backdrop-blur-sm"
+        }`}
+      >
+        © 2026 LILsoft Engineering · Custom Software &amp; AI Solutions · Anaheim, CA
       </footer>
     </div>
   );

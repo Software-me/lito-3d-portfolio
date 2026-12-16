@@ -1,8 +1,8 @@
 # LILsoft Engineering — Interactive 3D Portfolio
 
-**LILsoft Engineering** is an independent software engineering consultancy founded by **Lito Eclevia**, Principal Software Engineer, based in Anaheim, CA.
+**LILsoft Engineering** delivers custom software and AI solutions for growing businesses. Led by **Lito Eclevia, Principal Software Engineer**, and based in Anaheim, CA.
 
-This multipage site is the public face of LILsoft Engineering: a dark cosmic theme with a falling 3D astronaut, Bento layouts, hover project previews, and a navy / coral-orange (`#FF8C42`) palette. It showcases live client-ready work—custom web apps, booking systems, and full-stack platforms built to help businesses scale.
+This multipage site is the public face of LILsoft Engineering: a dark cosmic theme with a falling 3D astronaut, Bento layouts, hover project previews, and a navy / coral-orange (`#FF8C42`) palette. It showcases live, client-ready work: custom web apps, booking systems, and full-stack platforms built to help businesses scale.
 
 ---
 
@@ -28,42 +28,40 @@ This multipage site is the public face of LILsoft Engineering: a dark cosmic the
 
 ---
 
-## Featured Case Study: Loreine's Bay Resort Lodge
+## Featured Case Study: Luxury Resort Reservation Platform
 
-Flagship full-stack project featured at the top of the Work page:
+Flagship live full-stack project, featured at the top of the Work page:
 
-**Loreine's Bay Resort Lodge** — a luxury resort reservation platform with:
-
-- Real-time overlap-based availability checks
-- Secure authentication and session management
-- Admin room inventory management
-- Interactive demo checkout flow
+- **Real-Time Overlap Availability Engine**: prevents double bookings
+- **Secure User Authentication**
+- **Admin Inventory Dashboard**: room inventory management
+- **Interactive Demo Checkout**
 
 | | |
 |---|---|
 | **Stack** | Node.js · Express · PostgreSQL · EJS |
-| **Live demo** | [https://loreines-bay-resort-lodge.onrender.com](https://loreines-bay-resort-lodge.onrender.com) |
-| **Source** | [Software-me/LoreineResortBayLodge](https://github.com/Software-me/LoreineResortBayLodge) |
+| **Live demo** | Available from the [Work page](https://software-me.github.io/lito-3d-portfolio/work.html) |
 
 ---
 
 ## Tech Stack (This Site)
 
-- **React 19** + **Vite** — multipage HTML entries (`index`, `about`, `work`, `contact`)
-- **React Three Fiber** / **Drei** / **Three.js** — interactive falling astronaut hero
-- **Tailwind CSS v4** — responsive UI and cosmic theme
-- **Motion** — micro-interactions and hover previews
-- **GitHub Pages** — production output in `docs/` with `base: /lito-3d-portfolio/`
+- **React 19** + **Vite**: multipage HTML entries (`index`, `about`, `work`, `contact`)
+- **React Three Fiber** / **Drei** / **Three.js**: interactive 3D hero
+- **Tailwind CSS v4**: responsive UI and cosmic theme
+- **Motion**: micro-interactions and hover previews
+- **GitHub Pages**: production output in `docs/` with `base: /lito-3d-portfolio/`
 
 ---
 
 ## Key Features
 
-- Drag-to-rotate 3D astronaut on the Home hero
+- Drag-to-rotate 3D model on the Home hero
 - Multipage navigation with active-state highlighting
+- Custom cosmic backgrounds for Home, About/Work, and Contact
 - About Bento grid (bio, capabilities, timezone globe, tech stack)
 - Work list with floating hover thumbnails and live demo links
-- Contact CTA with email and LinkedIn
+- Contact page with email and LinkedIn
 
 ---
 
@@ -94,7 +92,7 @@ Open the URL Vite prints (typically `http://localhost:5173/lito-3d-portfolio/`).
 npm run build
 ```
 
-Vite writes the site to **`docs/`**, which GitHub Pages serves from the `main` branch. There is no separate `npm run deploy` script—pushing an updated `docs/` folder to `main` updates the live site.
+Vite writes the site to **`docs/`**, which GitHub Pages serves from the `main` branch. There is no separate `npm run deploy` script. Pushing an updated `docs/` folder to `main` updates the live site.
 
 ### Preview the production build locally
 
@@ -108,9 +106,12 @@ npm run preview
 
 ```
 ├── index.html / about.html / work.html / contact.html   # Multipage entries
-├── public/                                              # Static assets & 3D model
+├── public/
+│   ├── backgrounds/                                     # hero-bg, about-work-bg, contact-landing-bg
+│   ├── models/                                          # 3D models (GLB)
+│   └── assets/                                          # Logos, icons, project previews
 ├── src/
-│   ├── App.jsx                                          # Page shell, nav, footer
+│   ├── App.jsx                                          # Page shell, nav, backgrounds, footer
 │   ├── components/                                      # Bento, brand, work list
 │   └── sections/                                        # Hero (3D scene)
 ├── docs/                                                # Built site for GitHub Pages
@@ -122,7 +123,7 @@ npm run preview
 
 ## Contact
 
-**Lito Eclevia** · Founder & Principal Software Engineer, LILsoft Engineering  
+**Lito Eclevia** · Principal Software Engineer, LILsoft Engineering  
 Anaheim, CA (PST)
 
 - Email: [loretoeclevia@gmail.com](mailto:loretoeclevia@gmail.com)
