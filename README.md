@@ -40,7 +40,7 @@ Flagship live full-stack project, featured at the top of the Work page:
 | | |
 |---|---|
 | **Stack** | Node.js · Express · PostgreSQL · EJS |
-| **Live demo** | Available from the [Work page](https://software-me.github.io/lito-3d-portfolio/work.html) |
+| **Live demo** | Available on request via the [Contact page](https://software-me.github.io/lito-3d-portfolio/contact.html) |
 
 ---
 

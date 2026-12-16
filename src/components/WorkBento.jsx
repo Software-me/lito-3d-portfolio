@@ -19,8 +19,8 @@ const PROJECTS = [
       "Interactive Demo Checkout",
     ],
     preview: "projects/luxury-resort-reservation.svg",
-    href: "https://loreines-bay-resort-lodge.onrender.com",
-    external: true,
+    /** Public demo link intentionally withheld for now; CTA routes to Contact. */
+    ctaLabel: "Request a Demo",
     featured: true,
   },
   {
@@ -165,7 +165,7 @@ export function WorkBento({ base }) {
                   rel={project.external ? "noreferrer" : undefined}
                   className="group relative z-[210] inline-flex shrink-0 items-center gap-2 text-sm font-medium text-white transition hover:text-orange-300/95 sm:pt-1 sm:text-base"
                 >
-                  {project.external ? "Live Demo" : "Read More"}
+                  {project.ctaLabel ?? (project.external ? "Live Demo" : "Read More")}
                   <span
                     className="transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden
