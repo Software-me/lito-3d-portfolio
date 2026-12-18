@@ -51,19 +51,22 @@ function FlyingShuttle({ children, orbitRef, compact }) {
     const duration = 11;
     const u = Math.min(1, t / duration);
     const eased = u * u * (3 - 2 * u);
-    const startX = compact ? -2.6 : -4.6;
-    const endX = compact ? 0.05 : 0.16;
-    const climb = Math.min(1, Math.max(0, (u - 0.62) / 0.38));
+    const startX = compact ? -2.7 : -4.8;
+    const endX = compact ? 0.02 : 0.18;
+    /* Arrow tail is high on the left; the head sits lower, in front of the planet. */
+    const startY = compact ? 0.72 : 0.98;
+    const endY = compact ? 0.02 : 0.06;
+    const climb = Math.min(1, Math.max(0, (u - 0.68) / 0.32));
     const climbEase = climb * climb * (3 - 2 * climb);
     g.position.x = startX + (endX - startX) * eased;
-    g.position.y = -0.22 + 0.34 * eased + 0.16 * climbEase;
+    g.position.y = startY + (endY - startY) * eased;
     if (u >= 1) {
-      g.position.y += Math.sin(t * 0.42) * 0.035;
+      g.position.y += Math.sin(t * 0.42) * 0.03;
     }
-    /* Nose stays toward the planet. Near the end of the path, pitch up enough to show a little belly. */
+    /* Nose stays toward the planet. Only the last stretch pitches up to show a little underside. */
     g.rotation.y = Math.PI + orb.azimuth;
-    g.rotation.x = -0.18 - 0.32 * climbEase + orb.polar;
-    g.rotation.z = 0.28 + 0.12 * climbEase + Math.sin(t * 0.36) * 0.03;
+    g.rotation.x = -0.12 - 0.28 * climbEase + orb.polar;
+    g.rotation.z = 0.22 + 0.1 * climbEase + Math.sin(t * 0.36) * 0.025;
   });
 
   return <group ref={groupRef}>{children}</group>;
