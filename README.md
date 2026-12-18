@@ -129,3 +129,5 @@ Anaheim, CA (PST)
 - Email: [loretoeclevia@gmail.com](mailto:loretoeclevia@gmail.com)
 - LinkedIn: [Connect with Lito on LinkedIn](https://www.linkedin.com/in/loreto-eclevia-3422872b)
 - Portfolio: [https://software-me.github.io/lito-3d-portfolio/](https://software-me.github.io/lito-3d-portfolio/)
+
+3D Models: "Space Shuttle Orbiter" by Zoe XR & "SpaceShip | #1" by Danni Bittman (CC-BY via Poly Pizza)

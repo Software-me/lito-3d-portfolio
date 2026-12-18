@@ -1,10 +1,6 @@
-import LitoBrandWithHint, {
-  isNavItemActive,
-  NAV_ACTIVE_LINK,
-  NAV_ORANGE_LINK,
-  START_PROJECT_CTA,
-} from "./components/LitoBrandWithHint";
 import { AboutBento } from "./components/AboutBento";
+import LandingCraft from "./components/LandingCraft";
+import SiteNav from "./components/SiteNav";
 import { WorkBento } from "./components/WorkBento";
 import Hero from "./sections/Hero";
 
@@ -44,6 +40,7 @@ function ContactPage() {
           Connect with Lito on LinkedIn
         </a>
       </div>
+      <LandingCraft />
     </PageWrapper>
   );
 }
@@ -104,28 +101,7 @@ export default function App() {
     >
       {page !== "home" ? (
         <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07070c]/85 backdrop-blur-md">
-          <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <LitoBrandWithHint base={base} brandClassName="text-lg" mode="back" />
-            <ul className="flex flex-wrap items-center gap-6 text-sm font-semibold">
-              {navItems.map((item) => {
-                const active = isNavItemActive(page, item.label);
-                return (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className={active ? NAV_ACTIVE_LINK : NAV_ORANGE_LINK}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <a href={`${base}contact.html`} className={START_PROJECT_CTA}>
-              Start a Project
-            </a>
-          </nav>
+          <SiteNav base={base} navItems={navItems} page={page} />
         </header>
       ) : null}
 
@@ -146,7 +122,11 @@ export default function App() {
             : "bg-[#07070c]/60 text-indigo-200/80 backdrop-blur-sm"
         }`}
       >
-        © 2026 LILsoft Engineering · Custom Software &amp; AI Solutions · Anaheim, CA
+        <p>© 2026 LILsoft Engineering · Custom Software &amp; AI Solutions · Anaheim, CA</p>
+        <p className="mx-auto mt-2 max-w-3xl text-[12px] leading-relaxed text-indigo-200/55">
+          3D Models: &quot;Space Shuttle Orbiter&quot; by Zoe XR &amp; &quot;SpaceShip | #1&quot; by
+          Danni Bittman (CC-BY via Poly Pizza)
+        </p>
       </footer>
     </div>
   );

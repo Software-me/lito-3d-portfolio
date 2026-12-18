@@ -14,9 +14,8 @@ export const START_PROJECT_CTA =
 
 const BRAND_EXTRA = "tracking-tight drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)]";
 
-const HOME_HINT =
-  "Mission Control: Drag to rotate the falling astronaut and check for suit damage!";
-const SUBPAGE_HINT = "Back to LILsoft Engineering Home";
+const HOME_HINT = "Mission Control: Drag to rotate the 3D Spacecraft in flight!";
+const SUBPAGE_HINT = "Mission Control: Drag to rotate the 3D Spacecraft in flight!";
 
 export function isNavItemActive(page, label) {
   const map = {
@@ -73,7 +72,7 @@ export default function LitoBrandWithHint({
       <a
         ref={linkRef}
         href={`${base}index.html`}
-        className={`shrink-0 ${BRAND_EXTRA} ${brandClassName} inline-flex flex-wrap items-baseline gap-x-1.5 transition duration-300 hover:-translate-y-[1px]`}
+        className={`shrink-0 bg-transparent shadow-none ${BRAND_EXTRA} ${brandClassName} inline-flex flex-wrap items-baseline gap-x-1.5 transition duration-300 hover:-translate-y-[1px]`}
         aria-describedby={showHint && open ? hintId : undefined}
         onFocus={() => showHint && setOpen(true)}
         onBlur={() => showHint && setOpen(false)}

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const POINTER_OFFSET = { x: 18, y: 18 };
 /** Preview box (used for viewport clamping) */
@@ -81,6 +81,15 @@ function clampPreviewPosition(clientX, clientY) {
 export function WorkBento({ base }) {
   const [activeSrc, setActiveSrc] = useState(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setCanHover(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const setFromEvent = useCallback((e) => {
     setPos(clampPreviewPosition(e.clientX, e.clientY));
@@ -88,10 +97,13 @@ export function WorkBento({ base }) {
 
   const onRowEnter = useCallback(
     (previewPath) => (e) => {
+      if (!canHover) {
+        return;
+      }
       setActiveSrc(`${base}assets/${previewPath}`);
       setFromEvent(e);
     },
-    [base, setFromEvent]
+    [base, canHover, setFromEvent]
   );
 
   const onRowLeave = useCallback(() => {
@@ -115,7 +127,7 @@ export function WorkBento({ base }) {
           return (
             <li key={project.title}>
               <div
-                className={`flex cursor-default flex-col gap-6 py-9 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:py-11 lg:py-12 ${
+                className={`flex cursor-default flex-col gap-4 px-1 py-7 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:px-0 sm:py-11 lg:py-12 ${
                   project.featured ? "bg-[#FF8C42]/[0.04]" : ""
                 }`}
                 onMouseEnter={onRowEnter(project.preview)}
