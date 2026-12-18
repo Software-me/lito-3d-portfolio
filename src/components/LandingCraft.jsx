@@ -1,6 +1,7 @@
 import { Center, useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Component, Suspense, useRef } from "react";
+import { AdditiveBlending } from "three";
 
 const SHIP_URL = `${import.meta.env.BASE_URL}models/spaceship-1.glb`;
 const POLAR_LIMIT = Math.PI / 2 - 0.25;
@@ -17,22 +18,66 @@ function HoveringShip({ orbitRef }) {
     }
     const t = clock.elapsedTime;
     const orb = orbitRef.current;
-    const duration = 3.4;
+    const duration = 6.8;
     const u = Math.min(1, t / duration);
     const eased = 1 - (1 - u) * (1 - u);
-    const descend = 1.8 * (1 - eased);
-    const settle = u >= 1 ? Math.sin(t * 1.5) * 0.055 : 0;
-    g.position.y = descend + settle;
+    const descend = 1.35 * (1 - eased);
+    const settle = u >= 1 ? Math.sin(t * 0.75) * 0.04 : 0;
+    g.position.x = 0.05;
+    g.position.y = descend + settle - 0.05;
     g.rotation.y = orb.azimuth;
     g.rotation.x = orb.polar * 0.65;
-    g.rotation.z = Math.sin(t * 0.7) * 0.03 * (1 - u);
+    g.rotation.z = Math.sin(t * 0.35) * 0.02 * (1 - u);
   });
 
   return (
     <group ref={groupRef}>
       <Center>
-        <primitive object={gltf.scene} scale={0.5} rotation={[0.2, 0.55, 0]} />
+        <primitive object={gltf.scene} scale={0.33} rotation={[0.35, 0.15, 0]} />
+        <LandingThrusters />
       </Center>
+    </group>
+  );
+}
+
+/** Downward landing glow and a beacon that eases off as the ship settles. */
+function LandingThrusters() {
+  const plume = useRef(null);
+  const thrust = useRef(null);
+  const beacon = useRef(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    const settled = Math.min(1, t / 6.8);
+    const shimmer = 0.6 + Math.sin(t * 4.2) * 0.4;
+    const thrustAmount = (1 - settled * 0.85) * shimmer;
+    const beaconAmount = (0.22 + (1 - settled) * 0.78) * (0.72 + Math.sin(t * 2.6) * 0.28);
+    if (plume.current) {
+      plume.current.opacity = 0.18 + thrustAmount * 0.45;
+    }
+    if (thrust.current) {
+      thrust.current.intensity = 2.8 * thrustAmount;
+    }
+    if (beacon.current) {
+      beacon.current.intensity = 2.2 * beaconAmount;
+    }
+  });
+
+  return (
+    <group>
+      <mesh position={[0, -0.42, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.09, 0.32, 12]} />
+        <meshBasicMaterial
+          ref={plume}
+          color="#67e8f9"
+          transparent
+          opacity={0.4}
+          blending={AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <pointLight ref={thrust} position={[0, -0.36, 0]} color="#22d3ee" intensity={2} distance={1.8} decay={2} />
+      <pointLight ref={beacon} position={[0, 0.38, 0]} color="#FF8C42" intensity={2} distance={2.2} decay={2} />
     </group>
   );
 }
@@ -90,7 +135,7 @@ export default function LandingCraft() {
 
   return (
     <div
-      className="relative z-20 mt-8 h-[42vh] min-h-[220px] w-full max-w-[440px] touch-none cursor-grab active:cursor-grabbing sm:ml-auto lg:fixed lg:bottom-[7%] lg:right-[16%] lg:mt-0 lg:h-[360px] lg:w-[460px] lg:max-w-none"
+      className="relative z-20 mt-8 h-[42vh] min-h-[220px] w-full max-w-[440px] touch-none cursor-grab active:cursor-grabbing sm:ml-auto lg:fixed lg:bottom-[13%] lg:right-[13%] lg:mt-0 lg:h-[300px] lg:w-[360px] lg:max-w-none"
       style={{ touchAction: "none" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -108,9 +153,10 @@ export default function LandingCraft() {
             gl.setClearColor(0x000000, 0);
           }}
         >
-          <ambientLight intensity={0.85} />
-          <directionalLight position={[2.4, 3, 2]} intensity={1.35} color="#ffd0a8" />
-          <pointLight position={[-1.2, 0.4, 1.4]} intensity={12} color="#ff8c42" />
+          <ambientLight intensity={0.7} />
+          <directionalLight position={[2.8, 1.2, -0.8]} intensity={1.45} color="#FF8C42" />
+          <directionalLight position={[-2.6, 0.6, 1.6]} intensity={0.9} color="#38BDF8" />
+          <pointLight position={[1.2, -0.2, 0.6]} intensity={6} color="#FF8C42" distance={6} decay={2} />
           <Suspense fallback={null}>
             <HoveringShip orbitRef={orbitRef} />
           </Suspense>

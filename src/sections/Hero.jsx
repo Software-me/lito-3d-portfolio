@@ -1,5 +1,6 @@
 import { Center, Html, useGLTF, useProgress } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { AdditiveBlending } from "three";
 import { Component, Suspense, useEffect, useRef, useState } from "react";
 import SiteNav from "../components/SiteNav";
 
@@ -11,7 +12,8 @@ const SCENE_SHIFT_X = 0.95;
 const SCENE_GROUP_Y = 0.14;
 
 /** Orbiter is ~2.3 units long; this scale keeps it beside the planet without covering copy */
-const MODEL_SCALE = 0.78;
+/** ~33% smaller than the previous 0.78 so the orbiter stays sleek beside the planet */
+const MODEL_SCALE = 0.52;
 
 /** Mobile/tablet: fill viewport (dvh); desktop: capped height */
 const HERO_MIN_H =
@@ -36,7 +38,7 @@ function SpinningShape() {
   );
 }
 
-function FlyingShuttle({ children, orbitRef }) {
+function FlyingShuttle({ children, orbitRef, compact }) {
   const groupRef = useRef(null);
 
   useFrame(({ clock }) => {
@@ -46,11 +48,22 @@ function FlyingShuttle({ children, orbitRef }) {
     }
     const orb = orbitRef.current;
     const t = clock.elapsedTime;
-    g.position.x = Math.sin(t * 0.28) * 0.32;
-    g.position.y = Math.sin(t * 0.42) * 0.1;
-    g.rotation.z = -0.22 + Math.sin(t * 0.36) * 0.08;
-    g.rotation.y = 0.35 + orb.azimuth;
-    g.rotation.x = 0.12 + orb.polar;
+    const duration = 11;
+    const u = Math.min(1, t / duration);
+    const eased = u * u * (3 - 2 * u);
+    const startX = compact ? -2.6 : -4.6;
+    const endX = compact ? 0.05 : 0.16;
+    const climb = Math.min(1, Math.max(0, (u - 0.62) / 0.38));
+    const climbEase = climb * climb * (3 - 2 * climb);
+    g.position.x = startX + (endX - startX) * eased;
+    g.position.y = -0.22 + 0.34 * eased + 0.16 * climbEase;
+    if (u >= 1) {
+      g.position.y += Math.sin(t * 0.42) * 0.035;
+    }
+    /* Nose stays toward the planet. Near the end of the path, pitch up enough to show a little belly. */
+    g.rotation.y = Math.PI + orb.azimuth;
+    g.rotation.x = -0.18 - 0.32 * climbEase + orb.polar;
+    g.rotation.z = 0.28 + 0.12 * climbEase + Math.sin(t * 0.36) * 0.03;
   });
 
   return <group ref={groupRef}>{children}</group>;
@@ -60,8 +73,49 @@ function ShuttleModel() {
   const gltf = useGLTF(MODEL_URL);
   return (
     <Center>
-      <primitive object={gltf.scene} scale={MODEL_SCALE} rotation={[0.08, -0.55, -0.42]} />
+      <primitive object={gltf.scene} scale={MODEL_SCALE}>
+        <ShuttleThrusters />
+      </primitive>
     </Center>
+  );
+}
+
+/** Soft cyan exhaust at the tail (+X). Nose is -X, so this trails behind the orbiter. */
+function ShuttleThrusters() {
+  const plumes = useRef([]);
+  const exhaust = useRef(null);
+
+  useFrame(({ clock }) => {
+    const shimmer = 0.62 + Math.sin(clock.elapsedTime * 7.2) * 0.28 + Math.sin(clock.elapsedTime * 13) * 0.1;
+    plumes.current.forEach((material) => {
+      if (material) {
+        material.opacity = 0.22 + shimmer * 0.42;
+      }
+    });
+    if (exhaust.current) {
+      exhaust.current.intensity = 3.4 * shimmer;
+    }
+  });
+
+  return (
+    <group position={[0.42, 0.02, 0]}>
+      {[-0.16, 0.16].map((offset, index) => (
+        <mesh key={offset} position={[0.2, 0, offset]} rotation={[0, 0, -Math.PI / 2]}>
+          <coneGeometry args={[0.12, 0.55, 12]} />
+          <meshBasicMaterial
+            ref={(material) => {
+              plumes.current[index] = material;
+            }}
+            color="#67e8f9"
+            transparent
+            opacity={0.5}
+            blending={AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+      ))}
+      <pointLight ref={exhaust} color="#22d3ee" intensity={3.2} distance={1.8} decay={2} />
+    </group>
   );
 }
 
@@ -224,14 +278,15 @@ export default function Hero({ base, navItems, page = "home" }) {
                 gl.setClearColor(0x000000, 0);
               }}
             >
-              <ambientLight intensity={0.85} />
-              <directionalLight position={[2.2, 2.4, 2.2]} intensity={1.35} color="#ffd7b0" />
-              <pointLight position={[-1.4, 0.2, 1.6]} intensity={14} color="#ff8c42" />
+              <ambientLight intensity={0.7} />
+              <directionalLight position={[3.4, 0.8, -0.6]} intensity={1.65} color="#FF8C42" />
+              <directionalLight position={[-3.2, 0.5, 1.8]} intensity={0.95} color="#38BDF8" />
+              <pointLight position={[1.6, 0.15, 0.4]} intensity={8} color="#FF8C42" distance={8} decay={2} />
 
               <group position={[compact ? 0 : SCENE_SHIFT_X, SCENE_GROUP_Y, 0]}>
                 <Suspense fallback={<ModelLoader />}>
                   {modelReady ? (
-                    <FlyingShuttle orbitRef={orbitRef}>
+                    <FlyingShuttle orbitRef={orbitRef} compact={compact}>
                       <ShuttleModel />
                     </FlyingShuttle>
                   ) : (
