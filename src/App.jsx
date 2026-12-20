@@ -1,8 +1,26 @@
+import { useEffect, useState } from "react";
 import { AboutBento } from "./components/AboutBento";
 import LandingCraft from "./components/LandingCraft";
 import SiteNav from "./components/SiteNav";
 import { WorkBento } from "./components/WorkBento";
 import Hero from "./sections/Hero";
+
+/** Contact mobile framing only. Desktop keeps the existing right-bottom anchor. */
+function useContactMobileFrame() {
+  const [mobile, setMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 768,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 768px)");
+    const sync = () => setMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  return mobile;
+}
 
 function PageWrapper({ title, children }) {
   return (
@@ -48,6 +66,7 @@ function ContactPage() {
 export default function App() {
   const base = import.meta.env.BASE_URL;
   const page = document.body.dataset.page ?? "home";
+  const contactMobile = useContactMobileFrame();
 
   const navItems = [
     { label: "Home", href: `${base}index.html` },
@@ -88,8 +107,11 @@ export default function App() {
       : {
           backgroundColor: "#0a0d1c",
           backgroundImage: pageBackgrounds[page] ?? pageBackgrounds.about,
-          backgroundSize: "cover",
-          backgroundPosition: pageBackgroundPosition[page] ?? "center bottom",
+          backgroundSize: page === "contact" && contactMobile ? "auto 118%" : "cover",
+          backgroundPosition:
+            page === "contact" && contactMobile
+              ? "90% 128%"
+              : (pageBackgroundPosition[page] ?? "center bottom"),
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "fixed",
         };
