@@ -147,7 +147,7 @@ export default function LandingCraft() {
 
   return (
     <div
-      className="relative z-20 mt-8 h-[42vh] min-h-[220px] w-full max-w-[440px] touch-none cursor-grab active:cursor-grabbing sm:ml-auto max-[768px]:fixed max-[768px]:bottom-[16%] max-[768px]:left-0 max-[768px]:mt-0 max-[768px]:h-[32vh] max-[768px]:min-h-0 max-[768px]:w-full max-[768px]:max-w-none lg:fixed lg:bottom-[13%] lg:right-[13%] lg:mt-0 lg:h-[300px] lg:w-[360px] lg:max-w-none"
+      className="relative z-10 mt-8 h-[42vh] min-h-[220px] w-full max-w-[440px] touch-none cursor-grab active:cursor-grabbing sm:ml-auto max-[768px]:fixed max-[768px]:bottom-[16%] max-[768px]:left-0 max-[768px]:mt-0 max-[768px]:h-[32vh] max-[768px]:min-h-0 max-[768px]:w-full max-[768px]:max-w-none lg:fixed lg:bottom-[13%] lg:right-[13%] lg:mt-0 lg:h-[300px] lg:w-[360px] lg:max-w-none"
       style={{ touchAction: "none" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

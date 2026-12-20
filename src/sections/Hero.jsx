@@ -48,25 +48,41 @@ function FlyingShuttle({ children, orbitRef, compact }) {
     }
     const orb = orbitRef.current;
     const t = clock.elapsedTime;
-    const duration = 11;
-    const u = Math.min(1, t / duration);
-    const eased = u * u * (3 - 2 * u);
+    const stage1 = 7.4;
+    const stage2 = 4.4;
+    const done = t >= stage1 + stage2;
     const startX = compact ? -2.7 : -4.8;
-    const endX = compact ? 0.02 : 0.18;
-    /* Arrow tail is high on the left; the head sits lower, in front of the planet. */
-    const startY = compact ? 0.72 : 0.98;
+    /* Fly level past the planet center, then ease back toward it. */
+    const passX = compact ? 0.22 : 0.52;
+    const endX = compact ? 0.02 : 0.14;
+    const cruiseY = compact ? 0.22 : 0.34;
     const endY = compact ? 0.02 : 0.06;
-    const climb = Math.min(1, Math.max(0, (u - 0.68) / 0.32));
-    const climbEase = climb * climb * (3 - 2 * climb);
-    g.position.x = startX + (endX - startX) * eased;
-    g.position.y = startY + (endY - startY) * eased;
-    if (u >= 1) {
-      g.position.y += Math.sin(t * 0.42) * 0.03;
+    const dragYaw = done ? orb.azimuth : 0;
+    const dragPitch = done ? orb.polar : 0;
+
+    if (t < stage1) {
+      const u = t / stage1;
+      const eased = u * u * (3 - 2 * u);
+      g.position.x = startX + (passX - startX) * eased;
+      g.position.y = cruiseY;
+      /* Horizontal pose: nose to the right, side-on with a slight bank. */
+      g.rotation.y = Math.PI + dragYaw;
+      g.rotation.x = -0.14 + dragPitch;
+      g.rotation.z = 0.28 + Math.sin(t * 0.36) * 0.02;
+    } else {
+      const u = Math.min(1, (t - stage1) / stage2);
+      const eased = u * u * (3 - 2 * u);
+      g.position.x = passX + (endX - passX) * eased;
+      g.position.y = cruiseY + (endY - cruiseY) * eased;
+      if (done) {
+        g.position.x += Math.sin(t * 0.28) * 0.018;
+        g.position.y += Math.sin(t * 0.42) * 0.03;
+      }
+      /* Turn the nose inward and up toward the planet, then hold that bank. */
+      g.rotation.y = Math.PI + 0.32 * eased + dragYaw;
+      g.rotation.x = -0.14 - 0.18 * eased + dragPitch;
+      g.rotation.z = 0.28 + 0.14 * eased + Math.sin(t * 0.36) * 0.02;
     }
-    /* Nose stays toward the planet. Only the last stretch pitches up to show a little underside. */
-    g.rotation.y = Math.PI + orb.azimuth;
-    g.rotation.x = -0.12 - 0.28 * climbEase + orb.polar;
-    g.rotation.z = 0.22 + 0.1 * climbEase + Math.sin(t * 0.36) * 0.025;
   });
 
   return <group ref={groupRef}>{children}</group>;

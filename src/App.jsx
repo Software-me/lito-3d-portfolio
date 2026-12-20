@@ -42,7 +42,7 @@ function ContactPage() {
       <p className="mb-6 max-w-4xl text-indigo-200/75">
         Feel free to reach out via email or LinkedIn.
       </p>
-      <div className="flex flex-col items-start gap-4 text-indigo-100/90">
+      <div className="relative z-30 flex flex-col items-start gap-4 text-indigo-100/90">
         <a
           className="font-medium text-[#FF8C42] transition hover:text-orange-200"
           href="mailto:loretoeclevia@gmail.com"
@@ -53,7 +53,7 @@ function ContactPage() {
           className="inline-flex items-center rounded-full border border-[#FF8C42]/55 bg-[#FF8C42]/15 px-5 py-2.5 text-sm font-semibold text-[#FF8C42] shadow-[0_0_16px_rgba(255,140,66,0.2)] transition hover:border-[#FF8C42] hover:bg-[#FF8C42]/25 hover:text-orange-100"
           href="https://www.linkedin.com/in/loreto-eclevia-3422872b"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           Connect with Lito on LinkedIn
         </a>

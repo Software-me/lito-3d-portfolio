@@ -170,6 +170,11 @@ export function WorkBento({ base }) {
                       {project.codeInfo}
                     </p>
                   ) : null}
+                  <img
+                    src={`${base}assets/${project.preview}`}
+                    alt=""
+                    className="mt-4 hidden w-full max-w-lg rounded-xl object-cover ring-1 ring-white/10 max-[768px]:block"
+                  />
                 </div>
                 <a
                   href={moreHref}

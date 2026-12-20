@@ -56,7 +56,7 @@ export default function SiteNav({ base, navItems, page, variant = "bar" }) {
         </button>
       </div>
       {open ? (
-        <div id="site-nav-panel" className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-3 md:hidden">
+        <div id="site-nav-panel" className="mt-3 flex flex-col gap-2 border-t border-white/10 pt-3 md:hidden">
           <ul className="flex flex-col gap-2 text-sm font-semibold">
             {navItems.map((item) => {
               const active = isNavItemActive(page, item.label);
@@ -64,7 +64,7 @@ export default function SiteNav({ base, navItems, page, variant = "bar" }) {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className={active ? NAV_ACTIVE_LINK : NAV_ORANGE_LINK}
+                    className={`${active ? NAV_ACTIVE_LINK : NAV_ORANGE_LINK} block w-full !py-3.5`}
                     aria-current={active ? "page" : undefined}
                   >
                     {item.label}
@@ -73,7 +73,10 @@ export default function SiteNav({ base, navItems, page, variant = "bar" }) {
               );
             })}
           </ul>
-          <a href={`${base}contact.html`} className={`${START_PROJECT_CTA} w-fit`}>
+          <a
+            href={`${base}contact.html`}
+            className={`${START_PROJECT_CTA} flex w-full items-center justify-center py-3.5`}
+          >
             Start a Project
           </a>
         </div>
