@@ -48,40 +48,43 @@ function FlyingShuttle({ children, orbitRef, compact }) {
     }
     const orb = orbitRef.current;
     const t = clock.elapsedTime;
-    const stage1 = 7.4;
-    const stage2 = 4.4;
+    /* Original approach stays at the slower 11s pace and ends on the side pose. */
+    const stage1 = 11;
+    const stage2 = 5.5;
     const done = t >= stage1 + stage2;
     const startX = compact ? -2.7 : -4.8;
-    /* Fly level past the planet center, then ease back toward it. */
-    const passX = compact ? 0.22 : 0.52;
-    const endX = compact ? 0.02 : 0.14;
-    const cruiseY = compact ? 0.22 : 0.34;
-    const endY = compact ? 0.02 : 0.06;
+    const holdX = compact ? 0.02 : 0.18;
+    const startY = compact ? 0.72 : 0.98;
+    const holdY = compact ? 0.02 : 0.06;
+    /* After the side pose, ease toward the planet center. */
+    const endX = compact ? 0.02 : 0.16;
+    const endY = compact ? 0.08 : 0.12;
     const dragYaw = done ? orb.azimuth : 0;
     const dragPitch = done ? orb.polar : 0;
 
     if (t < stage1) {
       const u = t / stage1;
       const eased = u * u * (3 - 2 * u);
-      g.position.x = startX + (passX - startX) * eased;
-      g.position.y = cruiseY;
-      /* Horizontal pose: nose to the right, side-on with a slight bank. */
+      const climb = Math.min(1, Math.max(0, (u - 0.68) / 0.32));
+      const climbEase = climb * climb * (3 - 2 * climb);
+      g.position.x = startX + (holdX - startX) * eased;
+      g.position.y = startY + (holdY - startY) * eased;
       g.rotation.y = Math.PI + dragYaw;
-      g.rotation.x = -0.14 + dragPitch;
-      g.rotation.z = 0.28 + Math.sin(t * 0.36) * 0.02;
+      g.rotation.x = -0.12 - 0.28 * climbEase + dragPitch;
+      g.rotation.z = 0.22 + 0.1 * climbEase + Math.sin(t * 0.36) * 0.025;
     } else {
       const u = Math.min(1, (t - stage1) / stage2);
       const eased = u * u * (3 - 2 * u);
-      g.position.x = passX + (endX - passX) * eased;
-      g.position.y = cruiseY + (endY - cruiseY) * eased;
+      g.position.x = holdX + (endX - holdX) * eased;
+      g.position.y = holdY + (endY - holdY) * eased;
       if (done) {
-        g.position.x += Math.sin(t * 0.28) * 0.018;
-        g.position.y += Math.sin(t * 0.42) * 0.03;
+        g.position.x += Math.sin(t * 0.28) * 0.016;
+        g.position.y += Math.sin(t * 0.42) * 0.028;
       }
-      /* Turn the nose inward and up toward the planet, then hold that bank. */
-      g.rotation.y = Math.PI + 0.32 * eased + dragYaw;
-      g.rotation.x = -0.14 - 0.18 * eased + dragPitch;
-      g.rotation.z = 0.28 + 0.14 * eased + Math.sin(t * 0.36) * 0.02;
+      /* From the side pose, slowly turn the nose up and inward toward the planet. */
+      g.rotation.y = Math.PI + 1.28 * eased + dragYaw;
+      g.rotation.x = -0.4 + 0.95 * eased + dragPitch;
+      g.rotation.z = 0.32 - 0.14 * eased + Math.sin(t * 0.36) * 0.02;
     }
   });
 
